@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "InspectionRecord": {
+      "title": "InspectionRecord",
+      "description": "Cloud-synced vehicle PDI inspection record for Drivecheck IN.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the inspector who owns this inspection."
+        },
+        "localId": {
+          "type": "string",
+          "description": "Client-generated unique inspection ID matching Room local primary key."
+        },
+        "inspectionType": {
+          "type": "string",
+          "enum": ["NEW_CAR", "PRE_OWNED"],
+          "description": "Whether the inspection is for a new or pre-owned vehicle."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "SUBMITTED"],
+          "description": "Workflow state of the inspection report."
+        },
+        "brand": {
+          "type": "string",
+          "description": "Indian car manufacturer brand name."
+        },
+        "model": {
+          "type": "string",
+          "description": "Car model name."
+        },
+        "variant": {
+          "type": "string",
+          "description": "Car trim or variant."
+        },
+        "fuelType": {
+          "type": "string",
+          "description": "Fuel type (Petrol, Diesel, CNG, Hybrid, Electric)."
+        },
+        "transmission": {
+          "type": "string",
+          "description": "Transmission type (Manual, AMT, CVT, DCT, Automatic, iMT)."
+        },
+        "manufacturingYear": {
+          "type": "integer",
+          "description": "Vehicle manufacturing year."
+        },
+        "odometerKm": {
+          "type": "integer",
+          "description": "Odometer reading in kilometers."
+        },
+        "registrationNumber": {
+          "type": "string",
+          "description": "Indian RTO registration plate number."
+        },
+        "vinChassisNumber": {
+          "type": "string",
+          "description": "Vehicle Identification Number / Chassis Number."
+        },
+        "color": {
+          "type": "string",
+          "description": "Exterior body color."
+        },
+        "ownershipType": {
+          "type": "string",
+          "description": "Ownership count or New Car Showroom stock."
+        },
+        "dealerOrSellerName": {
+          "type": "string",
+          "description": "Dealership or seller name."
+        },
+        "cityLocation": {
+          "type": "string",
+          "description": "Inspection city or hub location."
+        },
+        "clientName": {
+          "type": "string",
+          "description": "End client full name."
+        },
+        "clientPhone": {
+          "type": "string",
+          "description": "End client phone number."
+        },
+        "inspectorName": {
+          "type": "string",
+          "description": "Certified PDI technician/inspector full name."
+        },
+        "overallRemarks": {
+          "type": "string",
+          "description": "Final summary notes from the inspector."
+        },
+        "overallScore": {
+          "type": "integer",
+          "description": "Computed inspection quality score out of 100."
+        },
+        "okCount": {
+          "type": "integer",
+          "description": "Number of checkpoints marked OK."
+        },
+        "minorCount": {
+          "type": "integer",
+          "description": "Number of checkpoints marked MINOR."
+        },
+        "defectCount": {
+          "type": "integer",
+          "description": "Number of checkpoints marked DEFECT."
+        },
+        "totalPhotosCount": {
+          "type": "integer",
+          "description": "Total photo attachments recorded locally for this inspection."
+        },
+        "checkpointSummaries": {
+          "type": "array",
+          "description": "Structured list of checkpoint statuses, remarks, and photo captions."
+        },
+        "generalPhotoRemarks": {
+          "type": "array",
+          "description": "List of remarks for additional general vehicle photos."
+        },
+        "inspectorSigned": {
+          "type": "boolean",
+          "description": "Whether inspector digital signature was captured."
+        },
+        "clientSigned": {
+          "type": "boolean",
+          "description": "Whether client digital signature was captured."
+        },
+        "pdfFileName": {
+          "type": "string",
+          "description": "Generated PDF report file name."
+        },
+        "inspectedAtEpochMs": {
+          "type": "integer",
+          "description": "Inspection timestamp in epoch milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "localId",
+        "inspectionType",
+        "status",
+        "brand",
+        "model",
+        "variant",
+        "fuelType",
+        "transmission",
+        "manufacturingYear",
+        "odometerKm",
+        "registrationNumber",
+        "vinChassisNumber",
+        "color",
+        "ownershipType",
+        "dealerOrSellerName",
+        "cityLocation",
+        "clientName",
+        "clientPhone",
+        "inspectorName",
+        "overallRemarks",
+        "overallScore",
+        "okCount",
+        "minorCount",
+        "defectCount",
+        "totalPhotosCount",
+        "checkpointSummaries",
+        "generalPhotoRemarks",
+        "inspectorSigned",
+        "clientSigned",
+        "pdfFileName",
+        "inspectedAtEpochMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChecklistTemplate": {
+      "title": "ChecklistTemplate",
+      "description": "Reusable custom PDI checklist template categorized by Indian car body type (e.g., Hatchback, SUV, Sedan, EV).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the inspector who owns this template."
+        },
+        "localId": {
+          "type": "string",
+          "description": "Client-generated unique template ID matching Room primary key."
+        },
+        "name": {
+          "type": "string",
+          "description": "Template name (e.g., 'SUV 4x4 Detailed PDI')."
+        },
+        "carType": {
+          "type": "string",
+          "description": "Vehicle category tag (e.g., Hatchback, Sedan, SUV, MPV, EV, Luxury)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short description of when to use this checklist template."
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered list of template checkpoints (key, category, title, guidance)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "localId",
+        "name",
+        "carType",
+        "description",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/inspections/{inspectionId}": {
+      "schema": { "$ref": "#/entities/InspectionRecord" },
+      "description": "Per-inspector cloud-synced PDI vehicle inspection reports."
+    },
+    "/users/{userId}/checklist_templates/{templateId}": {
+      "schema": { "$ref": "#/entities/ChecklistTemplate" },
+      "description": "Per-inspector reusable custom PDI checklist templates by car type."
+    }
+  }
+}

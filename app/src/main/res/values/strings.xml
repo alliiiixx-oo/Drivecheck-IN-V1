@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Drivecheck IN</string>
+    <string name="tagline_pdi">Indian New &amp; Pre-Owned Car PDI</string>
+    <string name="start_new_inspection">New PDI Inspection</string>
+    <string name="search_inspections_hint">Search brand, model, reg no. or client</string>
+    <string name="sync_cloud_title">Cloud Sync &amp; Backup</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sync_now">Sync Now</string>
+    <string name="offline_badge">Offline Ready</string>
+    <string name="online_badge">Online</string>
+    <string name="finalize_generate_pdf">Finalize &amp; Generate PDF</string>
+    <string name="share_pdf_client">Share PDF to Client</string>
+    <string name="open_pdf">Open PDF Report</string>
+    <string name="capture_camera">Camera</string>
+    <string name="pick_gallery">Gallery</string>
+    <string name="add_remark_hint">Add defect or observation remark…</string>
+    <string name="photo_remark_hint">Add caption/remark for this photo…</string>
+    <string name="mark_all_ok">Mark All OK</string>
+    <string name="clear_signature">Clear</string>
+    <string name="inspector_signature">Inspector Signature</string>
+    <string name="client_signature">Client / Dealer Signature (Optional)</string>
+    <string name="empty_inspections_title">No Inspections Yet</string>
+    <string name="empty_inspections_subtitle">Start an offline PDI inspection for any new or pre-owned Indian car. Reports save locally and sync automatically when online.</string>
+    <string name="pdi_templates_title">PDI Checklist Templates</string>
+    <string name="manage_templates">Templates</string>
+    <string name="save_as_template">Save as Template</string>
+    <string name="add_custom_checkpoint">Add Custom Check</string>
+</resources>

@@ -1,0 +1,227 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened security helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidInspectionRecord(data, userId, inspectionId) {
+      return data.userId is string && data.userId == userId &&
+        data.localId is string && data.localId == inspectionId && isValidId(data.localId) &&
+        data.inspectionType is string && data.inspectionType in ['NEW_CAR', 'PRE_OWNED'] &&
+        data.status is string && data.status in ['DRAFT', 'SUBMITTED'] &&
+        data.brand is string && data.brand.size() >= 1 && data.brand.size() <= 80 &&
+        data.model is string && data.model.size() >= 1 && data.model.size() <= 100 &&
+        data.variant is string && data.variant.size() <= 100 &&
+        data.fuelType is string && data.fuelType.size() >= 1 && data.fuelType.size() <= 40 &&
+        data.transmission is string && data.transmission.size() >= 1 && data.transmission.size() <= 40 &&
+        data.manufacturingYear is int && data.manufacturingYear >= 1980 && data.manufacturingYear <= 2035 &&
+        data.odometerKm is int && data.odometerKm >= 0 && data.odometerKm <= 2000000 &&
+        data.registrationNumber is string && data.registrationNumber.size() <= 40 &&
+        data.vinChassisNumber is string && data.vinChassisNumber.size() <= 60 &&
+        data.color is string && data.color.size() <= 50 &&
+        data.ownershipType is string && data.ownershipType.size() <= 50 &&
+        data.dealerOrSellerName is string && data.dealerOrSellerName.size() <= 120 &&
+        data.cityLocation is string && data.cityLocation.size() <= 120 &&
+        data.clientName is string && data.clientName.size() <= 120 &&
+        data.clientPhone is string && data.clientPhone.size() <= 30 &&
+        data.inspectorName is string && data.inspectorName.size() >= 1 && data.inspectorName.size() <= 120 &&
+        data.overallRemarks is string && data.overallRemarks.size() <= 2000 &&
+        data.overallScore is int && data.overallScore >= 0 && data.overallScore <= 100 &&
+        data.okCount is int && data.okCount >= 0 && data.okCount <= 500 &&
+        data.minorCount is int && data.minorCount >= 0 && data.minorCount <= 500 &&
+        data.defectCount is int && data.defectCount >= 0 && data.defectCount <= 500 &&
+        data.totalPhotosCount is int && data.totalPhotosCount >= 0 && data.totalPhotosCount <= 500 &&
+        data.checkpointSummaries is list && data.checkpointSummaries.size() <= 100 &&
+        (data.checkpointSummaries.size() == 0 || data.checkpointSummaries[0] is map) &&
+        data.generalPhotoRemarks is list && data.generalPhotoRemarks.size() <= 50 &&
+        (data.generalPhotoRemarks.size() == 0 || data.generalPhotoRemarks[0] is string) &&
+        data.inspectorSigned is bool &&
+        data.clientSigned is bool &&
+        data.pdfFileName is string && data.pdfFileName.size() <= 200 &&
+        data.inspectedAtEpochMs is int && data.inspectedAtEpochMs > 0;
+    }
+
+    function allowedInspectionKeys() {
+      return [
+        'userId',
+        'localId',
+        'inspectionType',
+        'status',
+        'brand',
+        'model',
+        'variant',
+        'fuelType',
+        'transmission',
+        'manufacturingYear',
+        'odometerKm',
+        'registrationNumber',
+        'vinChassisNumber',
+        'color',
+        'ownershipType',
+        'dealerOrSellerName',
+        'cityLocation',
+        'clientName',
+        'clientPhone',
+        'inspectorName',
+        'overallRemarks',
+        'overallScore',
+        'okCount',
+        'minorCount',
+        'defectCount',
+        'totalPhotosCount',
+        'checkpointSummaries',
+        'generalPhotoRemarks',
+        'inspectorSigned',
+        'clientSigned',
+        'pdfFileName',
+        'inspectedAtEpochMs',
+        'createdAt',
+        'updatedAt'
+      ];
+    }
+
+    function mutableDraftKeys() {
+      return [
+        'inspectionType',
+        'status',
+        'brand',
+        'model',
+        'variant',
+        'fuelType',
+        'transmission',
+        'manufacturingYear',
+        'odometerKm',
+        'registrationNumber',
+        'vinChassisNumber',
+        'color',
+        'ownershipType',
+        'dealerOrSellerName',
+        'cityLocation',
+        'clientName',
+        'clientPhone',
+        'inspectorName',
+        'overallRemarks',
+        'overallScore',
+        'okCount',
+        'minorCount',
+        'defectCount',
+        'totalPhotosCount',
+        'checkpointSummaries',
+        'generalPhotoRemarks',
+        'inspectorSigned',
+        'clientSigned',
+        'pdfFileName',
+        'inspectedAtEpochMs',
+        'updatedAt'
+      ];
+    }
+
+    function isValidChecklistTemplate(data, userId, templateId) {
+      return data.userId is string && data.userId == userId &&
+        data.localId is string && data.localId == templateId && isValidId(data.localId) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.carType is string && data.carType.size() >= 1 && data.carType.size() <= 40 &&
+        data.description is string && data.description.size() <= 300 &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 100 &&
+        data.items[0] is map;
+    }
+
+    function allowedTemplateKeys() {
+      return [
+        'userId',
+        'localId',
+        'name',
+        'carType',
+        'description',
+        'items',
+        'createdAt',
+        'updatedAt'
+      ];
+    }
+
+    match /users/{userId}/inspections/{inspectionId} {
+      // User-scoped subcollection ownership enforced via path wildcard
+      allow get: if isOwner(userId) && isValidId(inspectionId);
+      allow list: if isOwner(userId);
+
+      // CREATE: Strict keyset, owner binding, schema validation, and server timestamp bounds
+      allow create: if isOwner(userId) &&
+        isValidId(inspectionId) &&
+        incoming().keys().hasAll(allowedInspectionKeys()) &&
+        incoming().keys().hasOnly(allowedInspectionKeys()) &&
+        isValidInspectionRecord(incoming(), userId, inspectionId) &&
+        incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+        incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+
+      // UPDATE: Validation helper wraps entire update, immutable userId/localId/createdAt,
+      // plus terminal state locking once SUBMITTED
+      allow update: if isOwner(userId) &&
+        isValidId(inspectionId) &&
+        isValidInspectionRecord(incoming(), userId, inspectionId) &&
+        incoming().keys().hasOnly(allowedInspectionKeys()) &&
+        incoming().userId == existing().userId &&
+        incoming().localId == existing().localId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt is timestamp && incoming().updatedAt <= request.time && (
+          // Action 1: Update draft or transition DRAFT -> SUBMITTED
+          (existing().status == 'DRAFT' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(mutableDraftKeys())) ||
+          // Action 2: Terminal SUBMITTED state only allows recording regenerated PDF file name
+          (existing().status == 'SUBMITTED' &&
+            incoming().status == 'SUBMITTED' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['pdfFileName', 'updatedAt']))
+        );
+
+      allow delete: if isOwner(userId) && isValidId(inspectionId);
+    }
+
+    match /users/{userId}/checklist_templates/{templateId} {
+      allow get: if isOwner(userId) && isValidId(templateId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(templateId) &&
+        incoming().keys().hasAll(allowedTemplateKeys()) &&
+        incoming().keys().hasOnly(allowedTemplateKeys()) &&
+        isValidChecklistTemplate(incoming(), userId, templateId) &&
+        incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+        incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+
+      allow update: if isOwner(userId) &&
+        isValidId(templateId) &&
+        isValidChecklistTemplate(incoming(), userId, templateId) &&
+        incoming().keys().hasOnly(allowedTemplateKeys()) &&
+        incoming().userId == existing().userId &&
+        incoming().localId == existing().localId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'carType', 'description', 'items', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(templateId);
+    }
+  }
+}

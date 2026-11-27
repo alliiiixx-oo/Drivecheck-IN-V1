@@ -1,0 +1,6 @@
+{
+  "name": "Drivecheck IN",
+  "description": "Offline-first Indian new and pre-owned car PDI inspection app with photo documentation, remarks, signatures, professional PDF reports, and Firebase cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
